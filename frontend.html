@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NL → SQL Query Engine</title>
+</head>
+<body>
+  <h2>NL → SQL Query Engine</h2>
+  <form id="queryForm">
+    <input type="text" id="queryInput" placeholder="Type query here..." style="width:400px;">
+    <button type="submit">Run</button>
+  </form>
+
+  <h3>Response:</h3>
+  <pre id="responseBox"></pre>
+
+  <script>
+    document.getElementById("queryForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const queryText = document.getElementById("queryInput").value;
+      const responseBox = document.getElementById("responseBox");
+
+      try {
+        const res = await fetch("http://localhost:8000/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: queryText,
+            user: "demo_user"
+          })
+        });
+
+        const data = await res.json();
+        responseBox.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        responseBox.textContent = "❌ Request failed: " + err;
+      }
+    });
+  </script>
+</body>
+</html>

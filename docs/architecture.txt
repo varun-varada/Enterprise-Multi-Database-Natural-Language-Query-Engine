@@ -1,0 +1,14 @@
+[ User (Analyst/Admin) ]
+          |
+          v
+ [ Frontend (HTML+JS) ]
+          |
+          v
+ [ FastAPI Backend (main.py) ]
+          |
+  ------------------------------
+  |            |             |
+Postgres     MySQL        SQLite
+ (orders)   (customers)  (audit logs)
+  |
+ MongoDB (unstructured data)
